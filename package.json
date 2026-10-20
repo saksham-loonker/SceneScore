@@ -1,0 +1,45 @@
+{
+  "name": "scenescore",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SceneScore - local web app that turns conversation tone into quiet instrumental soundtrack",
+  "scripts": {
+    "dev": "npm run build:shared && node scripts/generate-synthetic.js && concurrently --kill-others \"npm run dev:web\" \"npm run dev:server\"",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "build": "npm run build:shared && node scripts/generate-synthetic.js && npm run build:web && npm run build:server",
+    "build:shared": "cd packages/shared && npm run build",
+    "build:web": "npm run typecheck:web && node scripts/build-web.mjs",
+    "build:server": "cd server && npm run build",
+    "start": "node server/dist/index.js",
+    "test": "npm run build:shared && npm run build:server && node scripts/build-test-modules.cjs && node --test --test-isolation=none tests/*.test.cjs",
+    "test:e2e": "npm run build && playwright test --config apps/web/playwright.config.ts",
+    "typecheck": "npm run build:shared && npm run typecheck:shared && npm run typecheck:web && npm run typecheck:server",
+    "typecheck:shared": "cd packages/shared && npm run typecheck",
+    "typecheck:web": "cd apps/web && npm run typecheck",
+    "typecheck:server": "cd server && npm run typecheck",
+    "catalogue:verify": "node scripts/catalogue.cjs verify",
+    "catalogue:coverage": "node scripts/catalogue.cjs coverage",
+    "setup:python": "node scripts/python-tool.cjs setup",
+    "setup:model": "node scripts/python-tool.cjs model",
+    "catalogue:import": "node scripts/catalogue.cjs import",
+    "test:whisper": "node scripts/python-tool.cjs test",
+    "catalogue:fetch-starter": "python scripts/acquire-starter.py"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/shared",
+    "server"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@playwright/test": "^1.45.0"
+  }
+}

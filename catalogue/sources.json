@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "name": "Ragnar Random ? Orchestral and World Music Pack",
+      "url": "https://opengameart.org/content/orchestral-and-world-music-pack",
+      "role": "publisher-labelled CC0 candidates; review every recording",
+      "licenceEvidence": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "cynicmusic ? Battle Theme A",
+      "url": "https://opengameart.org/content/battle-theme-a",
+      "role": "publisher-labelled CC0 candidate; do not infer rights in remixes or other tracks"
+    },
+    {
+      "name": "Free Music Archive",
+      "url": "https://freemusicarchive.org/search?adv=1&music-filter-public-domain=1",
+      "role": "discovery only; mixed catalogue, verify individual recording licence"
+    },
+    {
+      "name": "Incompetech",
+      "url": "https://incompetech.com/music/royalty-free/licenses/",
+      "role": "optional CC BY expansion with per-recording credit; not public domain"
+    }
+  ],
+  "target": {
+    "distinctVerifiedRecordings": 1000,
+    "stages": [
+      21,
+      100,
+      1000
+    ],
+    "actualInstalledCountSource": "npm run catalogue:coverage"
+  }
+}

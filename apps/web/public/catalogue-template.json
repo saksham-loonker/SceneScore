@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {
+      "id": "replace-with-unique-id",
+      "title": "Your instrumental recording",
+      "creator": "Replace with the recording creator",
+      "sourceUrl": "https://example.org/replace-with-recording-page",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Replace with the recording's actual credit",
+      "modifications": [],
+      "moods": [
+        "neutral"
+      ],
+      "intensity": 0.3,
+      "instrumental": true,
+      "relativeAudioPath": "your-recording.wav",
+      "enabled": true,
+      "verification": {
+        "status": "pending",
+        "evidenceUrl": "https://example.org/replace-with-recording-licence-evidence",
+        "reviewedAt": null,
+        "reviewedBy": null,
+        "licenceNotice": "Template only. Replace with the actual licence notice; only use CC0 if the recording is expressly dedicated."
+      }
+    }
+  ]
+}

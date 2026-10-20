@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+apps/web/dist/
+server/dist/
+packages/shared/dist/
+
+# Environment files (not secrets)
+.env
+.env.local
+.env.*.local
+
+# Python virtual environment
+.venv/
+
+# Model weights and caches
+models/
+*.cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Runtime audio / transient data
+catalogue/audio/*
+!catalogue/audio/.gitkeep
+catalogue/demo-synthetic/*.wav
+
+# Imported music metadata (user-provided, optional)
+catalogue/manifest.imported.json
+
+# Playwright artifacts
+playwright-report/
+test-results/
+playwright/.cache/
+playwright-core/.cache/
+
+# Editor
+.idea/
+.vscode/
+
+# Local caches, test builds and original synthetic speech fixtures
+.cache/
+.test-build/
+.test-tmp/
+.test-artifacts/
+catalogue/incoming/
+.env.*
+!.env.example
