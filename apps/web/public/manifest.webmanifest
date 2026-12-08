@@ -1,0 +1,20 @@
+{
+  "name": "SceneScore — a score for the moment",
+  "short_name": "SceneScore",
+  "description": "Turns the tone of a conversation into a quiet, adaptive instrumental soundtrack. Local-first; no recordings stored.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050506",
+  "theme_color": "#050506",
+  "categories": ["music", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -23,6 +23,14 @@ The first simulated observation arrives after 15 seconds. Warm is confirmed afte
 
 For source development, use `npm run dev`, then open http://localhost:5173. It starts Vite and the backend together. Root `.env` changes require a backend restart. The production build uses Vite with TypeScript's in-process compiler; it does not require an external esbuild service.
 
+## The interface
+
+SceneScore ships a dark, technical, local-first interface (Inter + JetBrains Mono, subtle animated background, grain and vignette, custom cursor on fine pointers). A first-run welcome explains the three steps and never blocks the controls. The console keeps the current mood and track, transport, volume/mute, mood direction, a live decision log, credits, and the local library in one place.
+
+### Install as an app (optional)
+
+The production build is an installable PWA. Serve it (`npm start`) and open **http://localhost:3001** in a Chromium browser, then use the browser's **Install / Add to Home Screen** action. The app-shell service worker caches only static assets for offline launch; API calls and audio streams are never cached. Reduced-motion preferences disable the ambient animation and transitions.
+
 ## Live with local Whisper Tiny
 
 Use Python 3.11. The setup creates an isolated root `.venv`; PyTorch and a GPU are not required.

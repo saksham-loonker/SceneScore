@@ -1,4 +1,6 @@
 import { ALL_MOODS, type Mood, type PlaybackTrack as Track, type LicenceMode } from "./schemas";
+/** How many recently-played tracks to avoid repeating when a fresh option exists. */
+export const RECENT_AVOID = 3;
 export function eligibleTrack(t:Track,mode:LicenceMode="cc0-and-cc-by"):boolean {
  if("synthetic" in t)return t.synthetic && t.enabled && t.instrumental;
  return t.enabled && t.instrumental === true && t.verification.status === "approved" &&
@@ -9,11 +11,16 @@ export function selectTrack<T extends Track>(mood:Mood,intensity:number,tracks:r
  const eligible=tracks.filter(t=>eligibleTrack(t,mode)&&t.moods.includes(mood));
  if (!next && current) {const t=eligible.find(t=>t.id===current); if(t)return t;}
  const pool=next ? eligible.filter(t=>t.id!==current) : eligible;
- const fresh=pool.filter(t=>!recent.slice(-3).includes(t.id));
- return [...(fresh.length?fresh:pool)].sort((a,b)=>Math.abs(a.intensity-intensity)-Math.abs(b.intensity-intensity)||a.id.localeCompare(b.id))[0]??null;
+ const fresh=pool.filter(t=>!recent.slice(-RECENT_AVOID).includes(t.id));
+ // Order by intensity fit, then prefer specialists (fewer moods = more focused
+ // match) before the stable ID tie-break, so equal-intensity choices feel curated.
+ return [...(fresh.length?fresh:pool)].sort((a,b)=>
+  Math.abs(a.intensity-intensity)-Math.abs(b.intensity-intensity)||
+  a.moods.length-b.moods.length||
+  a.id.localeCompare(b.id))[0]??null;
 }
 export function selectCandidates(mood:Mood,tracks:Track[],current:string|null,recent:string[]=[]):string[] {
- const result=tracks.filter(t=>eligibleTrack(t)&&t.moods.includes(mood)&&!recent.slice(-3).includes(t.id));
+ const result=tracks.filter(t=>eligibleTrack(t)&&t.moods.includes(mood)&&!recent.slice(-RECENT_AVOID).includes(t.id));
  return result.sort((a,b)=>Math.abs(a.intensity-0.3)-Math.abs(b.intensity-0.3)||a.id.localeCompare(b.id)).map(t=>t.id);
 }
 export function buildShortlist<T extends Track>(mood:Mood,tracks:readonly T[],current:string|null,max=5):T[] {
